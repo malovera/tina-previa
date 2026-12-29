@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tina, tu asistente en Alerta Niño (demo)</title>
+<meta name="description" content="Demo con datos simulados. Tina te cuenta qué peligro tienes cerca y qué hacer.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#00705A">
+<link rel="canonical" href="https://malovera.github.io/tina-previa/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:url" content="https://malovera.github.io/tina-previa/">
+<meta property="og:title" content="Tina, tu asistente en Alerta Niño (demo)"><meta property="og:description" content="Demo con datos simulados. Tina te cuenta qué peligro tienes cerca y qué hacer.">
+<meta property="og:image" content="https://malovera.github.io/tina-previa/img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Gabarito-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/tina-saluda.webp" as="image">
+<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.css"><link rel="stylesheet" href="estilo.css?v=89eb145b"></head>
+<body data-estado="inicio">
+<div id="mapa" aria-label="Mapa en 3D de la quebrada Pedregal, en Chosica" inert></div>
+<header>
+ <button class="marca" id="inicio" aria-label="Volver al inicio"><img src="img/logo-latina.svg" alt="Latina Noticias"><b>Alerta Niño</b></button>
+ <span class="demo">Demo con datos simulados</span>
+ <button class="redondo" id="sonido" aria-pressed="false" aria-label="Silenciar a Tina"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button>
+</header>
+<main>
+ <div class="alto" aria-hidden="true"></div>
+ <div class="tina" id="tina"><div class="saluda"><img src="img/tina-saluda.webp" alt="Tina, reportera virtual, saluda" width="762" height="1984"><canvas id="saludo" aria-hidden="true"></canvas></div><canvas id="rostro" width="1345" height="1915" role="img" aria-label="Tina habla"></canvas></div>
+
+ <section class="dicho v-inicio"><h1>¿Dónde vives?</h1><p>Soy Tina. Dime dónde estás y te cuento qué peligro tienes cerca y qué hacer hoy.</p></section>
+ <section class="corto v-inicio">
+  <form id="buscar"><label class="campo"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input id="q" autocomplete="off" placeholder="Escribe tu distrito" aria-label="Escribe tu distrito"></label>
+   <button type="button" class="osc" data-solo-demo><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Decirlo</button>
+   <button type="button" class="osc" data-solo-demo><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Usar mi ubicación</span></button></form>
+  <div class="ejemplos"><p id="aviso" role="status">Elige un ejemplo</p>
+   <button data-ir="calma"><i class="n n1"></i>Una zona sin peligro registrado</button><button data-ir="alerta"><i class="n n4"></i>Una casa junto a la quebrada</button></div>
+ </section>
+
+ <section class="dicho v-calma"><h2 class="frase" id="f-calma"></h2></section>
+ <section class="corto v-calma"><div class="acc"><button class="osc" data-otra><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M6 2.500v4h4"/></svg>Escuchar otra vez</button><button class="lin" data-ir="alerta">Ejemplo con huayco</button><button class="lin" data-volver>Otra zona</button></div></section>
+
+ <section class="corto v-alerta" aria-live="off">
+  <div class="pel"><i class="n n4"></i><b>Peligro muy alto de huayco</b><span>Quebrada Pedregal, Chosica</span></div>
+  <div class="paso" id="p-frase"><h2 class="frase" id="f-alerta"></h2></div>
+  <div class="paso" id="p-consejo" hidden><b class="num" id="c-n"></b><div><h2 id="c-t"></h2><p class="frase chica" id="c-x"></p></div></div>
+  <div class="pie"><button class="cir" id="ant" aria-label="Consejo anterior"><svg viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></svg></button>
+   <div class="puntos" id="puntos"></div>
+   <button class="cir" id="pausa" aria-label="Pausar"><svg viewBox="0 0 24 24"><path class="pa" d="M9 6v12M15 6v12"/><path class="re" d="M8 5.500v13l10.500-6.500Z"/></svg></button>
+   <button class="cir" id="sig" aria-label="Consejo siguiente"><svg viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></svg></button>
+   <button class="lin" data-volver>Otra zona</button></div>
+ </section>
+ <aside class="leyenda v-alerta"><span><i class="l-casa"></i>Tu casa, simulada</span><span><i class="l-cauce"></i>Cauce de la quebrada</span><span><i class="l-franja"></i>100 m a cada lado</span><small>Relieve con elevación real. Peligro muy alto: ANA, 2026. Pronóstico y ubicación simulados. Consejos basados en INDECI.</small></aside>
+</main>
+<script src="config.js?v=89eb145b"></script><script src="tina.js?v=89eb145b"></script><script src="tina-video.js?v=89eb145b"></script><script src="mapa.js?v=89eb145b"></script><script src="app.js?v=89eb145b"></script>
+</body></html>
