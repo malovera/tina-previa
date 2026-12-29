@@ -1,9 +1,9 @@
 /* Mapa del escenario 2: relieve de Mapbox con elevación real (exageración 1). */
 const Mapa={m:null,listo:null,
- movil:()=>innerWidth<900,
- pad(){return this.movil()?{top:90,bottom:30,left:70,right:0}:{top:90,left:Math.round(innerWidth*.29),right:0,bottom:Math.round(innerHeight*.32)}},
- lejos(){return{center:[-76.7040,-11.9290],zoom:this.movil()?12.2:12.7,pitch:48,bearing:-34}},
- cerca(){return{center:[-76.70262,-11.9316],zoom:this.movil()?14.35:14.9,pitch:67,bearing:-8}},
+ movil:()=>vertical(),
+ pad(){return echado.matches?{top:50,bottom:0,left:110,right:0}:this.movil()?{top:90,bottom:30,left:70,right:0}:{top:90,left:Math.round(innerWidth*.29),right:0,bottom:Math.round(innerHeight*.32)}},
+ lejos(){return{center:[-76.7040,-11.9290],zoom:this.movil()?12.2:echado.matches?11.8:12.7,pitch:48,bearing:-34}},
+ cerca(){return{center:[-76.70262,-11.9316],zoom:this.movil()?14.35:echado.matches?13.9:14.9,pitch:67,bearing:-8}},
  crear(){if(this.listo)return this.listo;const el=document.getElementById('mapa');
   if(!window.mapboxgl||!window.CONFIG?.mapbox){el.innerHTML='<p class="sinmapa">No se pudo cargar el mapa. Revisa tu conexión y vuelve a intentarlo.</p>';return this.listo=Promise.resolve(null)}
   mapboxgl.accessToken=CONFIG.mapbox;
@@ -37,5 +37,7 @@ const Mapa={m:null,listo:null,
   const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;if(quieto)return m.jumpTo({...this.cerca(),padding:this.pad()});
   m.flyTo({...this.cerca(),padding:this.pad(),duration:6500,curve:1.1,essential:true});
   m.once('moveend',()=>{if(document.body.dataset.estado!=='alerta')return;const b=m.getBearing(),t0=performance.now();const g=t=>{if(document.body.dataset.estado!=='alerta')return;m.setBearing(b+Math.sin((t-t0)/9000)*16);this.giro=requestAnimationFrame(g)};this.giro=requestAnimationFrame(g)})},
+ /* al girar el teléfono cambia el hueco del mapa: se vuelve a encuadrar */
+ gira(){const m=this.m;if(!m||document.body.dataset.estado!=='alerta')return;this.parar();m.stop();requestAnimationFrame(()=>{m.resize();m.jumpTo({...this.cerca(),padding:this.pad()})})},
  salir(){this.parar();document.getElementById('mapa').inert=true}
 };

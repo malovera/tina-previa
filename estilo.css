@@ -67,7 +67,7 @@ form{display:flex;gap:14px}
 @media (max-height:700px) and (min-width:900px){h1{font-size:min(10.2vw,19vh)}#f-calma{font-size:min(7.1vw,12.5vh)}}
 @media (min-width:900px) and (max-width:1320px){.osc{padding:0 18px;font-size:19px}.ejemplos p{font-size:17px}.ejemplos button{flex:1.6;font-size:17px;padding:8px 14px}.pel span{font-size:17px}}
 /* teléfono y tableta vertical */
-@media (max-width:899px){
+@media (max-width:899px) and (min-height:501px),(max-width:559px),(max-width:899px) and (orientation:portrait){
  :root{--m:20px;--g:8px;--cab:64px;--rad:32px;--col:47%}body{font-size:18px;min-height:520px}
  header{gap:10px}.marca{gap:10px}.marca img{height:28px}.marca b{font-size:18px;padding-left:10px;line-height:1;width:min-content;text-align:left}.demo{font-size:13.5px;padding:8px 6px;border-radius:10px;line-height:1.15;width:122px;text-align:center}.redondo{width:44px;height:44px}
  main{grid-template:auto 1fr auto/var(--col) minmax(0,1fr);padding-bottom:max(16px,env(safe-area-inset-bottom))}
@@ -84,19 +84,43 @@ form{display:flex;gap:14px}
  [data-estado=alerta] #mapa{bottom:auto;top:var(--cab);height:calc(100% - var(--cab) - 330px)}
  [data-estado=alerta] main{grid-template:1fr 314px/minmax(0,1fr)}
  [data-estado=alerta] .corto.v-alerta{grid-area:2/1;min-width:0;padding:14px 18px;display:flex;flex-direction:column;z-index:3;box-shadow:none;border-radius:var(--rad)}
- [data-estado=alerta] .alto{grid-area:1/1;width:116px;height:116px;align-self:end;margin:0 0 -18px 4px;border-radius:32px}
- [data-estado=alerta] .tina{grid-area:1/1;width:116px;height:148px;align-self:end;margin:0 0 -18px 4px;clip-path:inset(0 0 0 0 round 0 0 32px 32px)}
- body[data-estado=alerta] #rostro{width:284px;top:4px;left:50%;transform:translateX(-55.3%)}[data-estado=alerta] .tina .saluda{display:none}
+ [data-estado=alerta] .alto{grid-area:1/1;width:104px;height:104px;align-self:end;margin:0 0 12px;border-radius:28px}
+ [data-estado=alerta] .tina{grid-area:1/1;width:104px;height:132px;align-self:end;margin:0 0 12px;clip-path:inset(0 0 0 0 round 0 0 28px 28px)}
+ body[data-estado=alerta] #rostro{width:255px;top:3px;left:50%;transform:translateX(-55.3%)}[data-estado=alerta] .tina .saluda{display:none}
  .pel b{font-size:19px}.pel span{display:none}.paso{flex:1;min-height:0;gap:14px;padding:6px 0}#f-alerta{font-size:min(6vw,28px);line-height:1.14}#p-consejo{align-items:flex-start;padding-top:14px}.num{width:58px;height:58px;border-radius:18px;font-size:36px;}#c-t{font-size:27px}.chica{font-size:19px}
  .cir{width:46px;height:46px}.pie{gap:6px}.puntos{gap:0;padding:0}.puntos button{width:32px}.pie .lin{font-size:16px;line-height:1.1;text-align:right}
  .leyenda{grid-area:1/1;margin-top:10px;padding:10px 12px;width:auto;font-size:14.5px;gap:5px;border-radius:16px;max-width:200px}.leyenda i{width:16px;height:16px}.leyenda span{gap:8px}.leyenda small{display:none}
  .casa b{font-size:16px;padding:5px 10px}.casa::after{height:32px}
 }
-@media (max-width:899px) and (max-height:700px){.dicho p{font-size:17px}h1{font-size:13.6vw}[data-solo-demo]{min-height:46px}.alto{margin-top:34px}.tina{margin-top:6px}}
+@media (max-width:899px) and (min-height:501px) and (max-height:700px),(max-width:559px) and (max-height:700px){.dicho p{font-size:17px}h1{font-size:13.6vw}[data-solo-demo]{min-height:46px}.alto{margin-top:34px}.tina{margin-top:6px}}
 @media (max-width:380px){.osc[data-solo-demo] svg{display:none}.marca img{height:25px}.marca b{font-size:16px}.demo{font-size:12.5px;width:108px}header{gap:7px}}
-@media (max-width:899px) and (max-height:700px){.ejemplos p{display:none}.campo{height:50px}.corto{padding:12px}.ejemplos button{font-size:15.5px}}
+@media (max-width:899px) and (min-height:501px) and (max-height:700px),(max-width:559px) and (max-height:700px){.ejemplos p{display:none}.campo{height:50px}.corto{padding:12px}.ejemplos button{font-size:15.5px}}
 @media (min-width:900px) and (max-width:1100px){form{flex-wrap:wrap}.campo{flex-basis:100%}.osc{flex:1}.leyenda small{display:none}.leyenda{width:auto}}
-@media (min-width:600px) and (max-width:899px){.tina .saluda{width:min(46%,30vh)}}
+@media (min-width:600px) and (max-width:899px) and (min-height:501px){.tina .saluda{width:min(46%,30vh)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 /* versión con video: la frase se alinea con el contenido del bloque corto y no toca la manga de Tina */
 @media (min-width:900px){.dicho.v-calma{padding-left:clamp(24px,3.2vw,48px)}}
+/* teléfono echado: Tina a la izquierda como en escritorio; con huayco, mapa a la izquierda y consejos a la derecha */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+ :root{--m:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--g:14px;--cab:50px;--rad:26px;--col:clamp(140px,23vw,220px)}
+ body{min-height:270px;font-size:16px}
+ header{gap:12px}.marca{gap:12px}.marca img{height:27px}.marca b{font-size:19px;padding-left:12px}.demo{font-size:14px;padding:7px 12px;border-radius:10px}.redondo{width:44px;height:44px}
+ main{padding-bottom:max(12px,env(safe-area-inset-bottom))}.alto{margin-top:6px}
+ .dicho{padding-top:4px}h1{font-size:min(8.6vw,20vh)}.dicho p{font-size:17px;line-height:1.25;margin-top:6px}
+ .corto{padding:12px 14px}form{flex-wrap:nowrap;gap:8px}.campo{height:46px;border-radius:14px;padding:0 12px;gap:8px;font-size:17px}.osc{min-height:46px;border-radius:14px;padding:0 12px;font-size:16px;gap:6px}form .osc{flex:none}form .osc svg{display:none}
+ .ejemplos{gap:8px;margin-top:8px;flex-wrap:nowrap}.ejemplos p{display:none}.ejemplos button{flex:1;min-height:46px;padding:4px 10px;font-size:15.5px;gap:9px;border-width:2px;border-radius:14px}
+ .dicho.v-calma{padding-left:14px}#f-calma{font-size:min(6.6vw,15.5vh)}.acc{gap:8px 16px;justify-content:space-between}.acc .osc{flex:none}.acc .lin{white-space:nowrap;font-size:15.5px}
+ .tina .saluda{top:0}#rostro{height:100%;top:0}
+ [data-estado=alerta] #mapa{inset:var(--cab) auto 0 0;width:47%}
+ [data-estado=alerta] main{grid-template:minmax(0,1fr)/calc(47% - var(--m)) minmax(0,1fr);gap:0 12px}
+ [data-estado=alerta] .corto.v-alerta{grid-area:1/2;min-width:0;min-height:0;margin-top:8px;padding:12px 16px;display:flex;flex-direction:column;box-shadow:none}
+ .pel{gap:10px}.pel b{font-size:18px}.pel span{display:none}.paso{flex:1;min-height:0;padding:4px 0;gap:12px}#f-alerta{font-size:min(2.95vw,6.7vh)}
+ .num{width:52px;height:52px;border-radius:16px;font-size:32px}#c-t{font-size:min(3.7vw,8.6vh)}.chica{font-size:min(2.75vw,6.2vh);line-height:1.22;margin-top:4px}
+ .pie{gap:5px}.cir{width:44px;height:44px;border-radius:13px}.puntos{gap:0;padding:0}.puntos button{width:clamp(26px,4.2vw,36px)}.pie .lin{font-size:15px;line-height:1.1;text-align:right;padding:8px 0}
+ [data-estado=alerta] .alto{grid-area:1/1;width:92px;height:92px;align-self:end;margin:0;border-radius:24px}
+ [data-estado=alerta] .tina{grid-area:1/1;width:92px;height:117px;align-self:end}
+ body[data-estado=alerta] #rostro{width:226px;height:auto;top:3px;left:50%;margin-left:0;transform:translateX(-55.3%)}[data-estado=alerta] .tina .saluda{display:none}
+ .leyenda{grid-area:1/1;justify-self:start;margin-top:8px;padding:7px 10px;width:auto;font-size:13.5px;gap:3px;border-radius:12px}.leyenda i{width:14px;height:14px}.leyenda span{gap:7px}.leyenda small{display:none}
+ .casa b{font-size:15px;padding:4px 9px}.casa::after{height:24px}.mapboxgl-ctrl-bottom-right{right:8px}
+}
+@media (orientation:landscape) and (max-height:330px) and (min-width:560px){.dicho.v-inicio p{display:none}}
